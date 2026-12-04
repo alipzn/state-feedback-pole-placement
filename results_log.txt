@@ -1,0 +1,98 @@
+Built Q1\q1d_static_precompensator.slx
+Built Q1\q1e_integral_control.slx
+Built Q1\q1f_disturbance_comparison.slx
+Built Q3\q3_state_feedback.slx
+Built Q4\q4_block_diagram.slx
+
+==================== QUESTION 1 ====================
+
+(a) poles of G(s): [-3 -2 -1 1]
+    zeros of G(s): [-10 -1]
+    4th-order canonical realization: rank(Wc) = 4, rank(Wo) = 3  -> not minimal
+    minimal G(s) = ([1 10]) / ([1 4 0.999999999999999 -6])
+    realization equals q1_params: 1
+    det(Wc) = -1, det(Wo) = 616  -> controllable and observable (minimal)
+
+(b) fast poles [-5+2i -5-2i -12]
+                            k1     k2     k3
+                            ___    ___    __
+
+    Bass-Gura               354    148    18
+    Ackermann               354    148    18
+    Controller canonical    354    148    18
+    place()                 354    148    18
+    acker()                 354    148    18
+
+    closed-loop eigenvalues: [-5+2i -5-2i -12]
+
+(b) slow poles [-0.1 -1+0.5i -1-0.5i]
+                             k1       k2      k3 
+                            _____    ____    ____
+
+    Bass-Gura               6.125    0.45    -1.9
+    Ackermann               6.125    0.45    -1.9
+    Controller canonical    6.125    0.45    -1.9
+    place()                 6.125    0.45    -1.9
+    acker()                 6.125    0.45    -1.9
+
+    closed-loop eigenvalues: [-0.1 -1+0.5i -1-0.5i]
+
+(c) state response from x(0) = [1 0 0]'
+            Ts_x1     Ts_x2     Ts_x3     max_u    max_x2    max_x3
+            ______    ______    ______    _____    ______    ______
+
+    Fast     1.041     1.249     1.265      354    1.868     11.108
+    Slow    40.774    43.334    26.529    6.177    0.077      0.042
+
+
+(d) K = [12 10 2],  N = 1/G_cl(0) = 0.6000
+(e) K = [32.4 21 4],  Ki = 1.6000
+    augmented closed-loop eigenvalues: [-4 -2 -1+1i -1-1i]
+                           RiseTime    SettlingTime    Overshoot_pct    SteadyStateError
+                           ________    ____________    _____________    ________________
+
+    Static precomp. (d)     2.7302        4.8987               0               0        
+    Integral (e)            1.9334         4.712          2.5441               0        
+
+
+(f) disturbance d = 1 at t = 15 s
+    static : predicted offset = 1.6667, simulated y(end) = 2.6667
+    integral: peak deviation = 0.3172, simulated y(end) = 1.0000
+
+==================== QUESTION 2 ====================
+
+(a) G(s): num = [0 1 1], den = [1 1 1]
+(b)-(c) closed-loop numerator for different gains:
+               k1     k2    num_s    num_1    zero    den_error
+              ____    __    _____    _____    ____    _________
+
+    case 1       0    0       1        1       -1         0    
+    case 2       3    2       1        1       -1         0    
+    case 3      11    6       1        1       -1         0    
+    case 4    -0.5    4       1        1       -1         0    
+    case 5      20    1       1        1       -1         0    
+
+
+==================== QUESTION 3 ====================
+
+(b) eig(A) = [0.5616 -3.562 -1 -5]  -> unstable (positive eigenvalue)
+    rank(Wc) = 2 < 4  -> not controllable
+    controllable modes: eig(A11) = [0.5616 -3.562]
+    uncontrollable modes: eig(A22) = [-1 -5]  -> stable, so the system is stabilizable
+    ctrbf: number of controllable states = 2
+
+(c) K1 (Bass-Gura) = [8 2], K1 (acker) = [8 2]
+    full gain K = [8 2 0 0]
+    eig(A - BK) = [-5 -3 -2 -1]
+    step response without precompensator: y(end) = 0.1667 (expected 1/6)
+
+(d) G_cl(0) = 0.1667,  N = 6.0000
+    y(end) = 1.0001, rise time = 0.084 s, settling time = 3.027 s, overshoot = 107.99 %
+
+==================== QUESTION 4 ====================
+
+Desired polynomial: [1 12 64 128]
+K1 = 8.5000, K2 = 11.5000, K3 = 1.5000, Kp = 64.0000
+closed-loop poles: [-4 -4+4i -4-4i]
+closed-loop DC gain: 1.0000
+Simulink: y(end) = 1.0000, rise time = 0.626 s, settling time = 1.076 s, overshoot = 0.00 %
